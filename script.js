@@ -20,7 +20,6 @@
             const small = document.createElement('div');
             small.className = 'small';
             small.dataset.board = b;
-            small.addEventListener('click', () => { if (!smallWinners[b]) { activeBoard = b; render(); } });
             for (let c = 0; c < 9; c++) {
                 const cell = document.createElement('div');
                 cell.className = 'cell';
