@@ -1,0 +1,33 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ultimate Tic‑Tac‑Toe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Ultimate Tic‑Tac‑Toe</h1>
+        <div class="status" id="status">Player: <strong id="player">X</strong> · Move anywhere</div>
+      </div>
+      <div class="controls">
+        <button class="btn" id="undoBtn" title="Undo not implemented">Undo</button>
+        <button class="btn" id="resetBtn">Reset</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="ultimate" id="ultimate"></div>
+    </main>
+
+  </div>
+
+  <div class="overlay" id="overlay" style="display:none">
+    <div class="toast" id="toast">Winner</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
