@@ -55,8 +55,6 @@ main {
   border-radius: 12px;
 }
 
-
-
 header{
   display:flex;
   gap:12px;
@@ -101,7 +99,7 @@ button.btn:active{transform:translateY(1px)}
   align-items:center;
   justify-content:center;
   font-weight:800;
-  font-size:calc(12px + 1vmin);
+  font-size:calc(1vmin);
   background:var(--cell);
   color:var(--bg);
   user-select:none;
