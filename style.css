@@ -118,8 +118,6 @@ button.btn:active{transform:translateY(1px)}
 .overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .toast{pointer-events:auto;background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.02));padding:14px 18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);backdrop-filter: blur(6px);color:var(--board);font-weight:700;display:flex;gap:10px;align-items:center}
 
-footer{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:var(--muted);font-size:13px}
-
 @media (max-width:700px){
   .wrap{padding:12px}
   h1{font-size:16px}
