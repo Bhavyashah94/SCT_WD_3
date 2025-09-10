@@ -92,22 +92,30 @@ button.btn:active{transform:translateY(1px)}
 .small.active{box-shadow:0 8px 30px rgba(250,204,21,0.12);outline:3px solid rgba(250,204,21,0.06);}
 .small.won{display:flex;align-items:center;justify-content:center;}
 
-.cell{
-  aspect-ratio:1/1;
-  border-radius:8px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-weight:800;
-  font-size:calc(1vmin);
-  background:var(--cell);
-  color:var(--bg);
-  user-select:none;
-  cursor:pointer;
+.cell {
+  position: relative;         /* allow absolute children */
+  aspect-ratio: 1/1;
+  border-radius: 8px;
+  background: var(--cell);
+  color: var(--bg);
+  user-select: none;
+  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition:background .12s ease, transform .08s ease;
-  line-height:1;
+  transition: background .12s ease, transform .08s ease;
+  overflow: hidden;
 }
+
+.cell span {
+  position: absolute;         /* text won’t affect layout */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: 800;
+  font-size: calc(20px + 2vmin);
+  line-height: 1;
+  pointer-events: none;
+}
+
 .cell:active{transform:translateY(1px)}
 .cell.disabled{opacity:0.35;cursor:not-allowed}
 

@@ -112,7 +112,7 @@
                 const val = boards[b][c];
                 cell.className = 'cell';
                 if (val) cell.classList.add(val.toLowerCase());
-                cell.textContent = val ? val : '';
+                cell.innerHTML = val ? `<span>${val}</span>` : '';
                 const disabled = !!smallWinners[b] || (activeBoard !== null && activeBoard !== b);
                 cell.classList.toggle('disabled', disabled || !!val);
             });
