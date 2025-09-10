@@ -1,5 +1,7 @@
+
 (function () {
     let history = [];
+    let gameOver = false;
     const WIN_PATTERNS = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
     const boards = Array.from({ length: 9 }, () => Array(9).fill(null));
     const smallWinners = Array(9).fill(null);
@@ -35,6 +37,11 @@
 
     function onCellClick(e) {
         e.stopPropagation();
+        if (gameOver) {
+            reset();        
+            gameOver = false;
+            return;         
+        }
         const cell = e.currentTarget;
         const b = Number(cell.dataset.board);
         const c = Number(cell.dataset.cell);
@@ -78,9 +85,9 @@
         const big = smallWinners.map(v => (v === 'X' || v === 'O') ? v : null);
         for (const p of WIN_PATTERNS) {
             const [i, j, k] = p;
-            if (big[i] && big[i] === big[j] && big[j] === big[k]) { return big[i]; }
+            if (big[i] && big[i] === big[j] && big[j] === big[k]) { gameOver = true; return big[i]; }
         }
-        if (smallWinners.every(v => v !== null)) return 'T';
+        if (smallWinners.every(v => v !== null)) { gameOver = true; return 'T'; }
         return null;
     }
 
